@@ -1,5 +1,5 @@
 using Kiosk.Api.Data;
-using Kiosk.Api.Endpoints;
+using Kiosk.Api.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +11,10 @@ var connectionString = builder.Configuration.GetConnectionString("Kiosk")
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(connectionString, new MySqlServerVersion(new Version(8, 4, 0))));
 
+builder.Services.AddScoped<IMenuService, MenuService>();
+builder.Services.AddScoped<IOrderService, OrderService>();
+
+builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
@@ -30,6 +34,6 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.MapMenuEndpoints();
+app.MapControllers();
 
 app.Run();

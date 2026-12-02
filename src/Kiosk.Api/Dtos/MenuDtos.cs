@@ -1,4 +1,4 @@
-namespace Kiosk.Shared.Dtos;
+﻿namespace Kiosk.Api.Dtos;
 
 public record CategoryDto(int Id, string Name);
 

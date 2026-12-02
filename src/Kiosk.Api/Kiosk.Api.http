@@ -9,3 +9,29 @@ GET {{Kiosk.Api_HostAddress}}/api/menus
 Accept: application/json
 
 ###
+
+POST {{Kiosk.Api_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "isTakeout": false,
+  "bellNo": "7",
+  "items": [
+    { "menuId": 1, "quantity": 2 },
+    { "menuId": 2, "quantity": 1 }
+  ]
+}
+
+###
+
+GET {{Kiosk.Api_HostAddress}}/api/orders/active
+Accept: application/json
+
+###
+
+PATCH {{Kiosk.Api_HostAddress}}/api/orders/1/status
+Content-Type: application/json
+
+{ "status": "Cooking" }
+
+###
