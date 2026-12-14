@@ -1,6 +1,45 @@
 @Kiosk_Server_HostAddress = http://localhost:5100
 
+### 카테고리 목록
 GET {{Kiosk_Server_HostAddress}}/api/categories
 Accept: application/json
 
-###
+### 카테고리 추가
+POST {{Kiosk_Server_HostAddress}}/api/categories
+Content-Type: application/json
+
+{ "name": "스무디" }
+
+### 카테고리 이름 수정 (id는 추가 결과의 id로)
+PUT {{Kiosk_Server_HostAddress}}/api/categories/5
+Content-Type: application/json
+
+{ "name": "스무디·에이드" }
+
+### 카테고리 삭제
+DELETE {{Kiosk_Server_HostAddress}}/api/categories/5
+
+### 메뉴 목록
+GET {{Kiosk_Server_HostAddress}}/api/menus
+Accept: application/json
+
+### 메뉴 추가
+POST {{Kiosk_Server_HostAddress}}/api/menus
+Content-Type: application/json
+
+{ "categoryId": 1, "name": "아인슈페너", "price": 4500, "imageUrl": null }
+
+### 메뉴 수정 (id는 추가 결과의 id로)
+PUT {{Kiosk_Server_HostAddress}}/api/menus/16
+Content-Type: application/json
+
+{ "categoryId": 1, "name": "아인슈페너", "price": 4800, "imageUrl": null }
+
+### 품절 켜기
+PATCH {{Kiosk_Server_HostAddress}}/api/menus/16/sold-out
+Content-Type: application/json
+
+{ "isSoldOut": true }
+
+### 메뉴 삭제
+DELETE {{Kiosk_Server_HostAddress}}/api/menus/16

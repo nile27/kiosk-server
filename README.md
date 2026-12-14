@@ -13,9 +13,9 @@
 
 | 기능 | API | 상태 |
 |---|---|---|
-| 카테고리 조회·추가·수정·삭제 | `GET/POST api/categories`, `PUT/DELETE api/categories/{id}` | 예정 |
-| 메뉴 조회·추가·수정·삭제 | `GET/POST api/menus`, `PUT/DELETE api/menus/{id}` | 예정 |
-| 품절 변경 | `PATCH api/menus/{id}/sold-out` | 예정 |
+| 카테고리 조회·추가·수정·삭제 | `GET/POST api/categories`, `PUT/DELETE api/categories/{id}` | 완료 |
+| 메뉴 조회·추가·수정·삭제 | `GET/POST api/menus`, `PUT/DELETE api/menus/{id}` | 완료 |
+| 품절 변경 | `PATCH api/menus/{id}/sold-out` | 완료 |
 | 주문 등록 (합계 계산, 날짜별 주문번호 101부터) | `POST api/orders` | 예정 |
 | 진행 중 주문 | `GET api/orders/active` | 예정 |
 | 주문 상태 변경 (Paid → Cooking → Ready → Done) | `PATCH api/orders/{id}/status` | 예정 |
@@ -27,8 +27,8 @@
 |---|---|
 | 언어·런타임 | C#, .NET 9 |
 | 웹 | ASP.NET Core Web API (Controller 방식) |
-| API 문서 | Microsoft.AspNetCore.OpenApi 9.0.22 (+ Swagger UI 예정) |
-| DB | MySQL 8.4 + EF Core (MySql.EntityFrameworkCore, MySQL 공식 공급자) (예정) |
+| API 문서 | Microsoft.AspNetCore.OpenApi 9.0.22, Swashbuckle.AspNetCore.SwaggerUI 10.2.1 (`/swagger`) |
+| DB | MySQL 8.4 + EF Core (MySql.EntityFrameworkCore 9.0.x, MySQL 공식 공급자) |
 | 실시간 | SignalR (예정) |
 | 개발 도구 | Visual Studio 2022 |
 
@@ -76,7 +76,7 @@ Kiosk_Server/
    └─ Hubs/                       SignalR 허브
 ```
 
-- 폴더는 처음 쓰는 단계에서 만든다 (지금은 `Controllers/`, `Properties/`만 있음)
+- 폴더는 처음 쓰는 단계에서 만든다 (지금 있는 것: `Controllers/`, `Dtos/`, `Services/`, `Entities/`, `Data/`, `Migrations/`, `Mappings/`)
 
 ### 레이어 규칙
 

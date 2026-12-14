@@ -2,16 +2,15 @@
 using Kiosk_Server.Services;
 using Microsoft.AspNetCore.Mvc;
 
-
 namespace Kiosk_Server.Controllers;
 
 [ApiController]
 [Route("api/categories")]
-public class CategoriesController : ControllerBase
+public class CategoriesController : ApiControllerBase
 {
-
     private readonly IMenuService _menuService;
 
+    // 생성 함수 (DI가 IMenuService를 넣어 줌)
     public CategoriesController(IMenuService menuService)
     {
         _menuService = menuService;
@@ -61,15 +60,5 @@ public class CategoriesController : ControllerBase
         }
 
         return NoContent();
-    }
-
-    // 실패 결과를 404/409 응답으로 바꾸는 함수
-    private ObjectResult ToProblem<T>(ServiceResult<T> result)
-    {
-        var statusCode = result.Error == ServiceErrorType.NotFound
-            ? StatusCodes.Status404NotFound
-            : StatusCodes.Status409Conflict;
-
-        return Problem(detail: result.Message, statusCode: statusCode);
     }
 }
