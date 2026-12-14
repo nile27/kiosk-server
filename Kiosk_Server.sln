@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37827.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kiosk_Server", "Kiosk_Server\Kiosk_Server.csproj", "{74439C5E-A4ED-4EDD-96D9-FDEBC8127CFA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{74439C5E-A4ED-4EDD-96D9-FDEBC8127CFA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{74439C5E-A4ED-4EDD-96D9-FDEBC8127CFA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{74439C5E-A4ED-4EDD-96D9-FDEBC8127CFA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{74439C5E-A4ED-4EDD-96D9-FDEBC8127CFA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E351A31E-3848-448D-B46C-EB5D5B65448D}
+	EndGlobalSection
+EndGlobal
