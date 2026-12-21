@@ -15,6 +15,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySQL(connectionString!));
 
 builder.Services.AddScoped<IMenuService, MenuService>();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<IOrderService, OrderService>();
 
 var app = builder.Build();
 

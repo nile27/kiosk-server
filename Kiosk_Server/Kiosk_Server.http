@@ -43,3 +43,9 @@ Content-Type: application/json
 
 ### 메뉴 삭제
 DELETE {{Kiosk_Server_HostAddress}}/api/menus/16
+
+### 주문 등록
+POST {{Kiosk_Server_HostAddress}}/api/orders
+Content-Type: application/json
+
+{ "isTakeout": false, "bellNo": "7", "items": [ { "menuId": 1, "quantity": 2 }, { "menuId": 7, "quantity": 1 } ] }

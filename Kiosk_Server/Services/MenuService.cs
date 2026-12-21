@@ -150,13 +150,18 @@ public class MenuService : IMenuService
         return ServiceResult<MenuDto>.Ok(menu.ToDto());
     }
 
-    // 메뉴 삭제 함수
+    // 메뉴 삭제 함수 (없으면 404, 진행 중인 주문에 있으면 409)
     public async Task<ServiceResult<MenuDto>> DeleteMenuAsync(int id)
     {
         var menu = await _db.Menus.FindAsync(id);
         if (menu is null)
         {
             return ServiceResult<MenuDto>.Fail(ServiceErrorType.NotFound, "메뉴를 찾을 수 없어요");
+        }
+
+        if (await _db.OrderItems.AnyAsync(i => i.MenuId == id && i.Order.Status != OrderStatus.Done))
+        {
+            return ServiceResult<MenuDto>.Fail(ServiceErrorType.Conflict, "진행 중인 주문에 있는 메뉴는 삭제할 수 없어요");
         }
 
         _db.Menus.Remove(menu);
